@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>만원의 본전 추천템 모음</title>
+<meta name="description" content="같은 값이면 진짜 본전 뽑는 아이템만 골라 비교합니다. 만원의 본전 쇼츠에 소개한 추천템을 한곳에서 확인하세요.">
+<meta name="theme-color" content="#0b1424">
+<meta property="og:type" content="website">
+<meta property="og:title" content="만원의 본전 추천템 모음">
+<meta property="og:description" content="같은 값이면 진짜 본전 뽑는 아이템만 골라 비교합니다. 쇼츠에 소개한 추천템 링크를 한곳에 모았어요.">
+<meta property="og:image" content="https://jyjmessi.github.io/ammora-swap/manwon/assets/og.png">
+<meta property="og:site_name" content="만원의 본전">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+  :root{
+    --bg:#0b1424;
+    --bg-2:#0f1c30;
+    --card:#142338;
+    --card-2:#18294180;
+    --line:rgba(245,184,31,.18);
+    --line-soft:rgba(255,255,255,.08);
+    --gold:#f5b81f;
+    --gold-2:#ffd66b;
+    --text:#f2f5fa;
+    --muted:#9fb0c7;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    background-image:
+      radial-gradient(900px 420px at 50% -120px, rgba(245,184,31,.16), transparent 70%),
+      linear-gradient(180deg,#0b1424 0%,#0c1728 45%,#0b1424 100%);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom));}
+
+  /* header */
+  header{padding:28px 4px 18px;text-align:center;}
+  .logo{width:76px;height:76px;border-radius:50%;display:block;margin:0 auto 12px;border:2px solid rgba(245,184,31,.45);box-shadow:0 8px 24px rgba(0,0,0,.45);}
+  .brand{display:inline-block;margin:0;font-size:13px;letter-spacing:.14em;color:var(--gold);font-weight:700;}
+  h1{margin:6px 0 8px;font-size:29px;line-height:1.25;letter-spacing:-.02em;}
+  h1 b{color:var(--gold-2);}
+  .tagline{margin:0;color:var(--muted);font-size:14px;}
+  .chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:14px;}
+  .chip{font-size:12px;color:#dbe6f5;background:rgba(255,255,255,.06);border:1px solid var(--line-soft);border-radius:999px;padding:5px 11px;}
+
+  /* disclosure */
+  .notice{
+    margin:6px 0 22px;padding:13px 14px;border-radius:14px;
+    background:rgba(245,184,31,.09);border:1px solid var(--line);
+    color:#f6e2ab;font-size:12.5px;line-height:1.55;
+  }
+
+  /* list head */
+  .listhead{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 10px;}
+  .listhead h2{margin:0;font-size:15px;color:#dfe8f5;}
+  .listhead span{font-size:12px;color:var(--muted);}
+
+  /* cards */
+  .card{
+    position:relative;
+    background:linear-gradient(180deg,var(--card) 0%,#111f33 100%);
+    border:1px solid var(--line-soft);
+    border-radius:var(--radius);
+    padding:16px 16px 14px;
+    margin-bottom:12px;
+    box-shadow:0 10px 26px rgba(0,0,0,.28);
+  }
+  .card:first-of-type{border-color:rgba(245,184,31,.38);box-shadow:0 10px 28px rgba(245,184,31,.12);}
+  .top{display:flex;align-items:center;gap:8px;margin-bottom:9px;}
+  .ep{
+    font-size:11.5px;font-weight:800;letter-spacing:.04em;
+    color:#1a1206;background:linear-gradient(180deg,var(--gold-2),var(--gold));
+    padding:3px 9px;border-radius:8px;
+  }
+  .cat{font-size:11.5px;color:var(--muted);}
+  .new{margin-left:auto;font-size:10.5px;font-weight:700;color:#0d1b2e;background:#8fe3b0;padding:2px 7px;border-radius:6px;}
+  .name{margin:0;font-size:16.5px;line-height:1.38;letter-spacing:-.01em;font-weight:700;}
+  .hook{margin:6px 0 0;font-size:13.5px;color:var(--gold-2);}
+  .specs{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 0;padding:0;list-style:none;}
+  .specs li{font-size:11.5px;color:#c3d2e6;background:rgba(255,255,255,.055);border-radius:6px;padding:3px 8px;}
+
+  .buy{display:flex;align-items:center;gap:12px;margin-top:13px;}
+  .price{font-size:21px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;}
+  .price small{font-size:13px;font-weight:700;margin-left:1px;}
+  .price .unit{font-size:13px;font-weight:600;color:var(--muted);margin-left:4px;}
+  .btn{
+    margin-left:auto;flex:0 0 auto;
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    min-height:44px;padding:0 16px;border-radius:12px;
+    background:linear-gradient(180deg,var(--gold-2),var(--gold));
+    color:#1a1206;font-size:14px;font-weight:800;text-decoration:none;
+    box-shadow:0 6px 16px rgba(245,184,31,.22);
+  }
+  .btn:active{transform:translateY(1px);}
+
+  /* two-option episodes */
+  .range{margin-top:13px;font-size:12px;color:var(--muted);}
+  .range b{color:var(--text);font-size:14px;}
+  .opt{
+    display:flex;align-items:center;gap:10px;
+    margin-top:9px;padding:11px 12px;border-radius:13px;
+    background:rgba(255,255,255,.045);border:1px solid var(--line-soft);
+  }
+  .opt .txt{min-width:0;flex:1;}
+  .opt .on{font-size:13.5px;font-weight:700;line-height:1.35;}
+  .opt .op{margin-top:2px;font-size:14px;font-weight:800;color:var(--gold-2);}
+  .opt .btn{min-height:40px;padding:0 13px;font-size:13px;}
+
+  .video{display:inline-block;margin-top:11px;font-size:12px;color:#a9bdd6;text-decoration:none;border-bottom:1px solid rgba(169,189,214,.3);padding-bottom:1px;}
+
+  /* footer */
+  footer{margin-top:26px;padding-top:20px;border-top:1px solid var(--line-soft);}
+  .social{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .social a{
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    padding:12px 6px;border-radius:13px;text-decoration:none;
+    background:rgba(255,255,255,.05);border:1px solid var(--line-soft);
+    color:#dfe8f5;font-size:12px;font-weight:700;
+  }
+  .social span{font-size:11px;font-weight:500;color:var(--muted);}
+  .fine{margin:18px 0 0;font-size:11.5px;line-height:1.65;color:#8297b1;}
+  .fine p{margin:0 0 6px;}
+  .copy{margin-top:14px;text-align:center;font-size:11px;color:#6d819b;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="assets/logo.png" alt="만원의 본전 채널 아이콘">
+    <p class="brand">만원의 본전</p>
+    <h1>추천템 <b>모음</b></h1>
+    <p class="tagline">같은 값이면 진짜 본전 뽑는 아이템만 골라 비교합니다.</p>
+    <div class="chips">
+      <span class="chip">쇼츠 10편</span>
+      <span class="chip">소개한 상품 14개</span>
+      <span class="chip">매일 1편 업데이트</span>
+    </div>
+  </header>
+
+  <p class="notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+  <div class="listhead">
+    <h2>최신 편부터</h2>
+    <span>EP.10 → EP.01</span>
+  </div>
+
+  <!-- EP.10 -->
+  <article class="card" id="ep10">
+    <div class="top">
+      <span class="ep">EP.10</span>
+      <span class="cat">🪟 겨울 방한</span>
+      <span class="new">NEW</span>
+    </div>
+    <h3 class="name">모던하우스 ON 바람막이 패딩 3중방한 3도씨커튼 1장</h3>
+    <p class="hook">패딩커튼 하나로 창문이 통째로 막힌다</p>
+    <ul class="specs">
+      <li>100 × 230cm</li>
+      <li>3중 방한</li>
+      <li>리뷰 1,589개</li>
+    </ul>
+    <div class="buy">
+      <div class="price">25,130<small>원</small></div>
+      <a class="btn" href="https://link.coupang.com/a/jfnsXGKhUa" target="_blank" rel="nofollow sponsored noopener">최저가 보러가기</a>
+    </div>
+    <a class="video" href="https://youtube.com/shorts/VmFxzuWEYHI" target="_blank" rel="noopener">▶ 영상으로 보기</a>
+  </article>
+
+  <!-- EP.09 -->
+  <article class="card" id="ep09">
+    <div class="top">
+      <span class="ep">EP.09</span>
+      <span class="cat">❄️ 차량 겨울</span>
+    </div>
+    <h3 class="name">카템 3중 차단 마그네틱 성에방지 커버</h3>
+    <p class="hook">아침에 앞유리 성에, 이제 긁지 마세요</p>
+    <ul class="specs">
+      <li>165 × 125cm</li>
+      <li>전차종</li>
+      <li>자석 고정</li>
+    </ul>
+    <div class="buy">
+      <div class="price">9,500<small>원</small></div>
+      <a class="btn" href="https://link.coupang.com/a/jdIoxUFdEO" target="_blank" rel="nofollow sponsored noopener">최저가 보러가기</a>
+    </div>
+    <a class="video" href="https://youtube.com/shorts/9gLMnHrJHY8" target="_blank" rel="noopener">▶ 영상으로 보기</a>
+  </article>
+
+  <!-- EP.08 -->
+  <article class="card" id="ep08">
+    <div class="top">
+      <span class="ep">EP.08</span>
+      <span class="cat">🫧 창문 단열</span>
+    </div>
+    <h3 class="name">탐사 국내생산 3중 단열뽁뽁이 에어캡 무지 10m</h3>
+    <p class="hook">붙이기만 했는데 방이 달라진다</p>
+    <ul class="specs">
+      <li>폭 100cm</li>
+      <li>3중</li>
+      <li>10m</li>
+    </ul>
+    <div class="buy">
+      <div class="price">8,890<small>원</small></div>
+      <a class="btn" href="https://link.coupang.com/a/jb4aK5i7Ii" target="_blank" rel="nofollow sponsored noopener">최저가 보러가기</a>
+    </div>
+    <a class="video" href="https://youtube.com/shorts/3EVF7h0PtaQ" target="_blank" rel="noopener">▶ 영상으로 보기</a>
+  </article>
+
+  <!-- EP.07 -->
+  <article class="card" id="ep07">
+    <div class="top">
+      <span class="ep">EP.07</span>
+      <span class="cat">🚪 외풍 차단</span>
+    </div>
+    <h3 class="name">히트키퍼 프리미엄 신소재 20m 대용량 문풍지</h3>
+    <p class="hook">문풍지 20m, 겨울 외풍을 잡는다</p>
+    <ul class="specs">
+      <li>두께 3mm</li>
+      <li>20m</li>
+      <li>1m당 995원</li>
+    </ul>
+    <div class="buy">
+      <div class="price">19,900<small>원</small></div>
+      <a class="btn" href="https://link.coupang.com/a/jaoMppTXDo" target="_blank" rel="nofollow sponsored noopener">최저가 보러가기</a>
+    </div>
+    <a class="video" href="https://youtube.com/shorts/C63zu3hEmhY" target="_blank" rel="noopener">▶ 영상으로 보기</a>
+  </article>
+
+  <!-- EP.06 -->
+  <article class="card" id="ep06">
+    <div class="top">
+      <span class="ep">EP.06</span>
+      <span class="cat">⛺ 난방</span>
+    </div>
+    <h3 class="name">핫방 원터치 모던 난방텐트 (싱글)</h3>
+    <p class="hook">전기세 0원으로 방 하나 따뜻하게</p>
+    <ul class="specs">
+      <li>200 × 120 × 135cm</li>
+      <li>원터치 설치</li>
+      <li>싱글</li>
+    </ul>
+    <div class="buy">
+      <div class="price">21,270<small>원</small></div>
+      <a class="btn" href="https://link.coupang.com/a/i8JPj3pn2G" target="_blank" rel="nofollow sponsored noopener">최저가 보러가기</a>
+    </div>
+    <a class="video" href="https://youtube.com/shorts/_uDD_V0nnGU" target="_blank" rel="noopener">▶ 영상으로 보기</a>
+  </article>
+
+  <!-- EP.05 -->
+  <article class="card" id="ep05">
+    <div class="top">
+      <span class="ep">EP.05</span>
+      <span class="cat">🌬️ 미니 온풍기</span>
+    </div>
+    <h3 class="name">책상 위 미니 온풍기, 가격 차이만큼 다를까</h3>
+    <p class="hook">17,500원짜리 온풍기, 진짜 따뜻할까</p>
+    <div class="range">가격대 <b>17,500원 ~ 54,900원</b></div>
+    <div class="opt">
+      <div class="txt">
+        <div class="on">시프이컴 PTC 미니 온풍기</div>
+        <div class="op">17,500원 · CIF-FH04W · 리뷰 1,728</div>
+      </div>
+      <a class="btn" href="https://link.coupang.com/a/i67pKkozlc" target="_blank" rel="nofollow sponsored noopener">보러가기</a>
+    </div>
+    <div class="opt">
+      <div class="txt">
+        <div class="on">한일전기 PTC 미니 온풍기</div>
+        <div class="op">54,900원 · HEF-101MINI · 리뷰 1,611</div>
+      </div>
+      <a class="btn" href="https://link.coupang.com/a/i67rtyvKMe" target="_blank" rel="nofollow sponsored noopener">보러가기</a>
+    </div>
+    <a class="video" href="https://youtube.com/shorts/Kp2H-XNKe-8" target="_blank" rel="noopener">▶ 영상으로 보기</a>
+  </article>
+
+  <!-- EP.04 -->
+  <article class="card" id="ep04">
+    <div class="top">
+      <span class="ep">EP.04</span>
+      <span class="cat">🧤 충전식 손난로</span>
+    </div>
+    <h3 class="name">충전식 손난로, 용량 차이가 체감이 될까</h3>
+    <p class="hook">5,000mAh 손난로, 하루 종일 따뜻하다</p>
+    <div class="range">가격대 <b>14,000원 ~ 24,400원</b></div>
+    <div class="opt">
+      <div class="txt">
+        <div class="on">티엘팩토리 충전식 손난로</div>
+        <div class="op">14,000원 · RY-HW5000 · 5,000mAh</div>
+      </div>
+      <a class="btn" href="https://link.coupang.com/a/i5p6dRvaU0" target="_blank" rel="nofollow sponsored noopener">보러가기</a>
+    </div>
+    <div class="opt">
+      <div class="txt">
+        <div class="on">카프 충전식 손난로</div>
+        <div class="op">24,400원 · KF-HW1 · 10,000mAh</div>
+      </div>
+      <a class="btn" href="https://link.coupang.com/a/i5p7qE7CYS" target="_blank" rel="nofollow sponsored noopener">보러가기</a>
+    </div>
+    <a class="video" href="https://youtube.com/shorts/IsWXt_j6nUQ" target="_blank" rel="noopener">▶ 영상으로 보기</a>
+  </article>
+
+  <!-- EP.03 -->
+  <article class="card" id="ep03">
+    <div class="top">
+      <span class="ep">EP.03</span>
+      <span class="cat">💧 가습기</span>
+    </div>
+    <h3 class="name">미니 가습기부터 4L 대용량까지</h3>
+    <p class="hook">600ml 미니 가습기, 책상 위에 딱</p>
+    <div class="range">가격대 <b>11,900원 ~ 21,990원</b></div>
+    <div class="opt">
+      <div class="txt">
+        <div class="on">신지모루 오퓨리엠 미니 가습기</div>
+        <div class="op">11,900원 · 600ml</div>
+      </div>
+      <a class="btn" href="https://link.coupang.com/a/i3P8NCVEFE" target="_blank" rel="nofollow sponsored noopener">보러가기</a>
+    </div>
+    <div class="opt">
+      <div class="txt">
+        <div class="on">홈플래닛 초음파 가습기</div>
+        <div class="op">21,990원 · RD210 · 4L</div>
+      </div>
+      <a class="btn" href="https://link.coupang.com/a/i3P2nq0iPY" target="_blank" rel="nofollow sponsored noopener">보러가기</a>
+    </div>
+    <a class="video" href="https://youtube.com/shorts/4tU5AatEYU0" target="_blank" rel="noopener">▶ 영상으로 보기</a>
+  </article>
+
+  <!-- EP.02 -->
+  <article class="card" id="ep02">
+    <div class="top">
+      <span class="ep">EP.02</span>
+      <span class="cat">🔥 전기방석</span>
+    </div>
+    <h3 class="name">1인용 전기방석, 소재 차이가 체감이 될까</h3>
+    <p class="hook">전기방석 하나면 소파가 명당</p>
+    <div class="range">가격대 <b>15,900원 ~ 22,980원</b></div>
+    <div class="opt">
+      <div class="txt">
+        <div class="on">한일의료기 황토 전기방석</div>
+        <div class="op">15,900원 · HL-100(20)</div>
+      </div>
+      <a class="btn" href="https://link.coupang.com/a/i1584a5Ww0" target="_blank" rel="nofollow sponsored noopener">보러가기</a>
+    </div>
+    <div class="opt">
+      <div class="txt">
+        <div class="on">디누스 탄소 전기방석</div>
+        <div class="op">22,980원 · HE-HP01</div>
+      </div>
+      <a class="btn" href="https://link.coupang.com/a/i16aYejc2S" target="_blank" rel="nofollow sponsored noopener">보러가기</a>
+    </div>
+    <a class="video" href="https://youtube.com/shorts/czH_h4UWkXE" target="_blank" rel="noopener">▶ 영상으로 보기</a>
+  </article>
+
+  <!-- EP.01 -->
+  <article class="card" id="ep01">
+    <div class="top">
+      <span class="ep">EP.01</span>
+      <span class="cat">🧶 보풀제거기</span>
+    </div>
+    <h3 class="name">필립스 보풀제거기 GC-026</h3>
+    <p class="hook">니트 보풀, 만 원대로 정리 끝</p>
+    <ul class="specs">
+      <li>3중날</li>
+      <li>건전지식</li>
+      <li>리뷰 4만+</li>
+    </ul>
+    <div class="buy">
+      <div class="price">12,900<small>원</small></div>
+      <a class="btn" href="https://link.coupang.com/a/i0taUSlF7s" target="_blank" rel="nofollow sponsored noopener">최저가 보러가기</a>
+    </div>
+    <a class="video" href="https://youtube.com/shorts/3J71rc0wpYU" target="_blank" rel="noopener">▶ 영상으로 보기</a>
+  </article>
+
+  <footer>
+    <div class="social">
+      <a href="https://www.youtube.com/@manwon_pick" target="_blank" rel="noopener">유튜브<span>@manwon_pick</span></a>
+      <a href="https://www.instagram.com/manwon_pick/" target="_blank" rel="noopener">인스타그램<span>@manwon_pick</span></a>
+      <a href="https://www.tiktok.com/@manwon_pick" target="_blank" rel="noopener">틱톡<span>@manwon_pick</span></a>
+    </div>
+    <div class="fine">
+      <p>가격과 재고는 영상 제작 시점 기준이며, 수시로 변동될 수 있습니다. 구매 전 상품 페이지에서 최종 가격을 확인해 주세요.</p>
+      <p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+    <p class="copy">© 만원의 본전</p>
+  </footer>
+
+</div>
+</body>
+</html>
