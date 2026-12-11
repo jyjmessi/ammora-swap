@@ -85,6 +85,9 @@
   }
   .cat{font-size:11.5px;color:var(--muted);}
   .new{margin-left:auto;font-size:10.5px;font-weight:700;color:#0d1b2e;background:#8fe3b0;padding:2px 7px;border-radius:6px;}
+  .mediarow{display:flex;align-items:flex-start;gap:12px;}
+  .shot{flex:0 0 auto;width:86px;height:86px;border-radius:12px;object-fit:cover;border:1px solid var(--line-soft);background:#eef3fa;}
+  .mediatext{min-width:0;}
   .name{margin:0;font-size:16.5px;line-height:1.38;letter-spacing:-.01em;font-weight:700;}
   .hook{margin:6px 0 0;font-size:13.5px;color:var(--gold-2);}
   .specs{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 0;padding:0;list-style:none;}
@@ -143,8 +146,8 @@
     <h1>추천템 <b>모음</b></h1>
     <p class="tagline">같은 값이면 진짜 본전 뽑는 아이템만 골라 비교합니다.</p>
     <div class="chips">
-      <span class="chip">쇼츠 14편</span>
-      <span class="chip">소개한 상품 18개</span>
+      <span class="chip">쇼츠 15편</span>
+      <span class="chip">소개한 상품 19개</span>
       <span class="chip">매일 1편 업데이트</span>
     </div>
   </header>
@@ -153,15 +156,40 @@
 
   <div class="listhead">
     <h2>최신 편부터</h2>
-    <span>EP.14 → EP.01</span>
+    <span>EP.15 → EP.01</span>
   </div>
+
+  <!-- EP.15 -->
+  <article class="card" id="ep15">
+    <div class="top">
+      <span class="ep">EP.15</span>
+      <span class="cat">👓 안경·살림</span>
+      <span class="new">NEW</span>
+    </div>
+    <div class="mediarow">
+      <img class="shot" src="assets/ep15-cleaner.jpg" alt="로엔트 초음파 안경 세척기 (퓨어클린 화이트)" loading="lazy" width="400" height="400">
+      <div class="mediatext">
+        <h3 class="name">로엔트 초음파 안경 세척기 (퓨어클린 화이트 · 투톤)</h3>
+        <p class="hook">47kHz 초음파 · USB 충전 · 리뷰 84개 · 세척력 만족 92%</p>
+      </div>
+    </div>
+    <ul class="specs">
+      <li>버튼 한 번이면 코받침 틈새까지 초음파 세척</li>
+      <li>안경·반지·시계줄·손톱깎이 겸용</li>
+      <li>건전지 없이 USB 충전 · KC 안전인증</li>
+    </ul>
+    <div class="buy">
+      <div class="price">19,000<small>원</small><span class="unit">52% 할인</span></div>
+      <a class="btn" href="https://link.coupang.com/a/jnJOAllsaG" target="_blank" rel="nofollow sponsored noopener">최저가 보러가기</a>
+    </div>
+    <a class="video" href="https://youtube.com/shorts/zi0_oEV8D9Y" target="_blank" rel="noopener">▶ 영상으로 보기</a>
+  </article>
 
   <!-- EP.14 -->
   <article class="card" id="ep14">
     <div class="top">
       <span class="ep">EP.14</span>
       <span class="cat">🦶 뷰티·케어</span>
-      <span class="new">NEW</span>
     </div>
     <h3 class="name">앱코 오엘라 전동 각질제거기 (OCR-AW03PK · 핑크)</h3>
     <p class="hook">뒤꿈치 굳은살 · 롤러 물세척 · 1·2단 세기조절 · 리뷰 8,306</p>
